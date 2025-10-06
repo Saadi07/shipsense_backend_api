@@ -1,0 +1,40 @@
+on:
+  push:
+    branches:
+      - staging
+jobs:
+  deploy-staging:
+    runs-on: ubuntu-latest
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v3
+    
+    - name: copy file via ssh key
+      uses: appleboy/scp-action@v0.1.4
+      with:
+        host: "13.134.164.6"
+        username: "ubuntu"
+        port: 22
+        key: ${{ secrets.SHIPSENSE_PRIVATE_KEY }}
+        source: "./*"
+        target: "~/shipsense/backend/"
+    
+    - name: build and run container
+      uses: appleboy/ssh-action@master
+      with:
+        host: "13.134.164.6"
+        username: "ubuntu"
+        port: 22
+        key: ${{ secrets.SHIPSENSE_PRIVATE_KEY }}
+        script: |
+          cd shipsense/backend
+          docker system prune -f
+          docker stop shipsense_api
+          docker image rm $(docker images 'shipsense_api' -q) --force
+          docker buildx build --no-cache -t "shipsense_api:latest" .
+          cd ..
+          docker compose build --no-cache shipsense_api
+          # Start the service
+          docker compose up -d shipsense_api
+
+    

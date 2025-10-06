@@ -1,0 +1,40 @@
+{
+    "cSpell.words": [
+        "asdghagyugdwpomcbcsfhdixhb",
+        "atgfksgtewpomcbcsfhdixhb",
+        "Autogen",
+        "checkcompletionstatus",
+        "craddle",
+        "frameguard",
+        "ihiugreaczvcmvmslodrtwg",
+        "imei",
+        "jois",
+        "lcov",
+        "Lovs",
+        "MOKO",
+        "msisdn",
+        "ossp",
+        "posix",
+        "postgis",
+        "prefs",
+        "Saad",
+        "setval",
+        "sshpass",
+        "TIMESTAMPTZ",
+        "TIMETZ",
+        "USERTYPE"
+    ],
+    // "yaml.format.enable": false,
+    // "yaml.validate": false,
+    "editor.codeActionsOnSave": {
+        "source.fixAll.eslint": "explicit"
+    },
+    "eslint.workingDirectories": ["./"],
+    "eslint.validate": [
+        "javascript"
+    ],
+    "[json]": {
+        "editor.defaultFormatter": "vscode.json-language-features", 
+        "editor.formatOnSave": true
+    }
+}
